@@ -21,6 +21,10 @@ content:
         type: image
         required: true
         description: Wird oben auf der Seite angezeigt. Querformat empfohlen.
+      - name: newsletterFormUrl
+        label: Brevo-Formular-URL (Newsletter)
+        type: string
+        description: 'Die Adresse aus dem Brevo-Einbettungscode (action="https://….sibforms.com/serve/…"). Leer lassen = Anmeldung per E-Mail.'
 
   - name: concerts
     label: Konzerte / Concerts
@@ -79,3 +83,46 @@ content:
         label: English (one paragraph per entry)
         type: text
         list: true
+
+  - name: videos
+    label: Videos
+    type: file
+    path: src/content/videos.json
+    format: json
+    fields:
+      - name: channelHandle
+        label: YouTube-Kanal (Handle ohne @)
+        type: string
+        description: Die neuesten Videos dieses Kanals werden automatisch angezeigt (täglich aktualisiert).
+      - name: channelId
+        label: YouTube-Kanal-ID (optional)
+        type: string
+        description: 'Beginnt mit "UC…". Nur nötig, falls die automatische Erkennung über das Handle nicht klappt.'
+      - name: count
+        label: Anzahl Videos
+        type: number
+        description: Wie viele der neuesten Videos angezeigt werden.
+      - name: includeShorts
+        label: Shorts anzeigen
+        type: boolean
+      - name: manual
+        label: Feste Videos (werden zuerst angezeigt)
+        type: object
+        list: true
+        description: Optional. Werden vor den neuesten Videos angezeigt und dienen als Ersatz, falls YouTube beim Aktualisieren nicht erreichbar ist.
+        fields:
+          - { name: id, label: YouTube-Link oder Video-ID, type: string, required: true }
+          - { name: title, label: Titel, type: string }
+
+  - name: legal
+    label: Impressum & Datenschutz
+    type: file
+    path: src/content/legal.json
+    format: json
+    fields:
+      - { name: name, label: Name (verantwortliche Person), type: string, required: true }
+      - { name: street, label: Straße und Hausnummer, type: string, required: true, description: 'Muss eine ladungsfähige Anschrift sein (kein Postfach).' }
+      - { name: city, label: PLZ und Ort, type: string, required: true }
+      - { name: email, label: E-Mail, type: string, required: true }
+      - { name: phone, label: Telefon (optional), type: string }
+      - { name: privacyUpdated, label: Datenschutzerklärung Stand, type: string, description: 'z.B. "Dezember 2026"' }

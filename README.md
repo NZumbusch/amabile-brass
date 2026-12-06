@@ -20,10 +20,14 @@ npm run dev
 
 ## Managing Content
 
-All text and concert listings are managed directly inside `src/App.svelte`.
+Content lives in `src/content/*.json` and can be edited in [Pages CMS](https://pagescms.org) (config: `.pages.yml`).
 
-- **Concerts:** Update the `upcomingConcerts` array at the top of the `<script>` block. Add a valid URL string to `ticketUrl` if tickets are available online, or set it to an empty string (`""`) if there is no ticket link.
-- **Text & Localization:** Main site copy is stored in the `translations` object inside `src/App.svelte`. Modify the corresponding `de` and `en` properties to update German or English text.
+- **Concerts** (`concerts.json`), **biography** (`biography.json`), **cover image** (`site.json`).
+- **Impressum & Datenschutz** (`legal.json`): name and address of the responsible person. The pages are `impressum/` and `datenschutz/` (component: `src/Legal.svelte`).
+- **Newsletter** (`site.json` → `newsletterFormUrl`): the `action` URL of a Brevo embedded form (`https://….sibforms.com/serve/…`). If empty, visitors are asked to subscribe by email instead.
+- **Videos** (`videos.json`): on every build, `scripts/fetch-videos.mjs` reads the latest videos from the YouTube channel's public RSS feed (no API key) and downloads the thumbnails, so visitors only connect to YouTube after clicking play. Videos in `manual` are shown first and serve as a fallback if YouTube can't be reached. The deploy workflow also runs daily, so new uploads appear automatically.
+
+Fonts and icons are bundled with the site (no Google Fonts / Iconify API requests). To add an icon, list it in `scripts/build-icons.mjs` and run `npm run icons`.
 
 ## Deployment
 

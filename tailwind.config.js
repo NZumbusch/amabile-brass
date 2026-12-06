@@ -77,7 +77,7 @@ export default {
       },
       fontFamily: {
         sans: ['"Inter"', 'sans-serif'],
-        serif: ['"Playfair Display"', 'serif'],
+        serif: ['"Playfair Display Variable"', '"Playfair Display"', 'serif'],
         mono: ['monospace']
       }
     }

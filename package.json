@@ -4,13 +4,21 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/fetch-videos.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/fetch-videos.mjs",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "svelte-check --tsconfig ./tsconfig.json && tsc -p tsconfig.node.json"
+    "icons": "node scripts/build-icons.mjs",
+    "check": "node scripts/fetch-videos.mjs && svelte-check --tsconfig ./tsconfig.json && tsc -p tsconfig.node.json"
   },
   "devDependencies": {
+    "@fontsource-variable/playfair-display": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@iconify-json/fa": "^1.2.2",
+    "@iconify-json/mdi": "^1.2.3",
     "@iconify/svelte": "^4.0.2",
+    "@iconify/utils": "^3.1.8",
     "@sveltejs/enhanced-img": "^0.4.1",
     "@sveltejs/vite-plugin-svelte": "^4.0.0",
     "@tsconfig/svelte": "^5.0.4",

@@ -1,6 +1,11 @@
 <script lang="ts">
-    import { onMount } from "svelte";
     import Icon from "@iconify/svelte";
+    import "./lib/icons";
+    import Newsletter from "./lib/Newsletter.svelte";
+    import YouTubeVideo from "./lib/YouTubeVideo.svelte";
+    import Footer from "./lib/Footer.svelte";
+    import videosData from "./generated/videos.json";
+    import legal from "./content/legal.json";
     import concertsData from "./content/concerts.json";
     import biography from "./content/biography.json";
     import site from "./content/site.json";
@@ -11,6 +16,7 @@
     ];
 
     const allConcerts = concertsData.concerts;
+    const videos = videosData.videos as { id: string; title: string; thumb: string }[];
 
     type Language = 'de' | 'en';
     let lang = $state<Language>(typeof navigator !== 'undefined' && navigator.language.startsWith('en') ? 'en' : 'de');
@@ -80,7 +86,8 @@
             contactTitle: "Kontakt",
             contactDesc: "Haben Sie Interesse, uns für eine Veranstaltung zu buchen, oder möchten Sie einfach Hallo sagen? Wir würden uns freuen, von Ihnen zu hören!",
             followUs: "Folgen Sie uns",
-            allRights: "Alle Rechte vorbehalten."
+            videosTitle: "Videos",
+            moreVideos: "Mehr auf unserem YouTube-Kanal"
         },
         en: {
             subtitle: "Brass Quartet",
@@ -98,7 +105,8 @@
             contactTitle: "Get in touch",
             contactDesc: "Interested in booking us for an event, or just want to say hello? We would love to hear from you.",
             followUs: "Follow Us",
-            allRights: "All rights reserved."
+            videosTitle: "Videos",
+            moreVideos: "More on our YouTube channel"
         }
     };
 
@@ -232,8 +240,32 @@
                 {/each}
             </div>
             {/if}
+
+            <Newsletter formUrl={site.newsletterFormUrl} email={legal.email} {lang} />
         </div>
     </section>
+
+    {#if videos.length > 0}
+    <!-- VIDEOS SECTION -->
+    <section id="videos" class="py-24 md:py-36 px-8 md:px-24 bg-pale-oak-50">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="font-serif text-4xl md:text-6xl mb-16 text-center text-carbon-black-800 reveal">{t.videosTitle}</h2>
+            <div class="grid grid-cols-1 {videos.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl mx-auto'} gap-x-10 gap-y-14">
+                {#each videos as video (video.id)}
+                    <div class="reveal">
+                        <YouTubeVideo id={video.id} title={video.title} thumb={video.thumb} {lang} />
+                    </div>
+                {/each}
+            </div>
+            <div class="mt-16 text-center reveal">
+                <a href={socialMedia[0].url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-3 border-2 border-wine-plum-800 text-wine-plum-800 hover:bg-wine-plum-800 hover:text-white rounded-full font-sans text-base font-semibold transition-colors duration-300">
+                    <Icon icon="fa:youtube" width="1.3rem" height="1.3rem" />
+                    {t.moreVideos}
+                </a>
+            </div>
+        </div>
+    </section>
+    {/if}
 
     <!-- CONTACT SECTION -->
     <section id="contact" class="py-24 md:py-36 px-8 md:px-24 bg-wine-plum-900 text-pale-oak-50">
@@ -243,11 +275,11 @@
                 <p class="font-sans font-light text-lg md:text-xl text-pale-oak-100 leading-relaxed mb-10 opacity-90">
                     {t.contactDesc}
                 </p>
-                <a href="mailto:info@amabilebrass.de" class="group inline-flex items-center space-x-4 font-sans text-xl md:text-2xl font-light hover:text-pale-oak-300 transition-colors">
+                <a href="mailto:{legal.email}" class="group inline-flex items-center space-x-4 font-sans text-xl md:text-2xl font-light hover:text-pale-oak-300 transition-colors">
                     <div class="p-4 bg-wine-plum-800 rounded-full group-hover:bg-wine-plum-700 transition-colors shadow-lg">
                         <Icon icon="mdi:email-outline" width="2rem" height="2rem" />
                     </div>
-                    <span>info@amabilebrass.de</span>
+                    <span>{legal.email}</span>
                 </a>
             </div>
             
@@ -265,7 +297,5 @@
     </section>
     
     <!-- FOOTER -->
-    <footer class="py-12 bg-carbon-black-950 text-center text-carbon-black-400 font-sans text-sm font-light">
-        <p>&copy; {new Date().getFullYear()} Amabile Brass. {t.allRights}</p>
-    </footer>
+    <Footer {lang} />
 </main>
