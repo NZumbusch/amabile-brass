@@ -12,8 +12,8 @@
 
 {#snippet address()}
     Amabile Brass<br />
-    {legal.name}<br />
-    {legal.street}<br />
+    {#if legal.name}{legal.name}<br />{/if}
+    {#if legal.street}{legal.street}<br />{/if}
     {legal.city}<br />
     Deutschland
 {/snippet}
@@ -45,7 +45,7 @@
                 <p>{@render contact()}</p>
 
                 <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-                <p>{legal.name}<br />{legal.street}<br />{legal.city}</p>
+                <p>{legal.name || "Amabile Brass"}<br />{#if legal.street}{legal.street}<br />{/if}{legal.city}</p>
 
                 <h2>Haftung für Links</h2>
                 <p>

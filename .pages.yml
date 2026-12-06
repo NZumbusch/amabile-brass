@@ -120,8 +120,8 @@ content:
     path: src/content/legal.json
     format: json
     fields:
-      - { name: name, label: Name (verantwortliche Person), type: string, required: true }
-      - { name: street, label: Straße und Hausnummer, type: string, required: true, description: 'Muss eine ladungsfähige Anschrift sein (kein Postfach).' }
+      - { name: name, label: Name (verantwortliche Person), type: string, description: 'Pflicht für das Impressum: eine natürliche Person (bzw. alle Gesellschafter bei einer GbR).' }
+      - { name: street, label: Straße und Hausnummer, type: string, description: 'Pflicht für das Impressum. Muss eine ladungsfähige Anschrift sein (kein Postfach).' }
       - { name: city, label: PLZ und Ort, type: string, required: true }
       - { name: email, label: E-Mail, type: string, required: true }
       - { name: phone, label: Telefon (optional), type: string }
