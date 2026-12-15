@@ -1,13 +1,14 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    import Icon from "@iconify/svelte";
+    import Icon from "@iconify/svelte/dist/OfflineIcon.svelte";
+    import "./lib/icons";
     import concertsData from "./content/concerts.json";
     import biography from "./content/biography.json";
     import site from "./content/site.json";
 
     const socialMedia = [
-        { icon: "fa:youtube", url: "https://www.youtube.com/@AmabileBrass" },
-        { icon: "fa:instagram", url: "https://www.instagram.com/amabile.brass" }
+        { icon: "fa:youtube", url: "https://www.youtube.com/@AmabileBrass", label: "YouTube" },
+        { icon: "fa:instagram", url: "https://www.instagram.com/amabile.brass", label: "Instagram" }
     ];
 
     const allConcerts = concertsData.concerts;
@@ -111,6 +112,11 @@
     };
 
     let t = $derived(translations[lang]);
+
+    // Keep the page language in sync with the toggle (screen readers, translation tools).
+    $effect(() => {
+        document.documentElement.lang = lang;
+    });
 </script>
 
 <main class="w-full min-h-screen text-carbon-black-900 selection:bg-powder-blue-200 selection:text-carbon-black-900 relative">
@@ -126,7 +132,7 @@
     <section id="hero" class="relative w-full h-[65svh] md:h-[100svh] flex flex-col justify-center items-center overflow-hidden bg-carbon-black-950">
         <!-- Background Image -->
         <div class="absolute inset-0 z-0">
-            <img src={site.coverImage} alt="Amabile Brass" class="w-full h-full object-cover object-[50%_25%] opacity-100" />
+            <img src={site.coverImage} alt="Amabile Brass" fetchpriority="high" class="w-full h-full object-cover object-[50%_25%] opacity-100" />
             <!-- Radial gradient only behind the text so the edges remain untouched -->
             <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.6)_0%,transparent_70%)]"></div>
         </div>
@@ -142,7 +148,7 @@
         </div>
 
         <!-- Scroll Down Icon -->
-        <button onclick={scrollDown} class="absolute bottom-12 z-20 text-white hover:scale-110 animate-bounce cursor-pointer p-4 focus:outline-none reveal reveal-delay-1 [filter:_drop-shadow(0_4px_10px_rgba(0,0,0,0.5))]">
+        <button onclick={scrollDown} aria-label={lang === 'de' ? 'Nach unten scrollen' : 'Scroll down'} class="absolute bottom-12 z-20 text-white hover:scale-110 animate-bounce cursor-pointer p-4 focus:outline-none reveal reveal-delay-1 [filter:_drop-shadow(0_4px_10px_rgba(0,0,0,0.5))]">
             <Icon icon="mdi:chevron-down" width="3.5rem" height="3.5rem" />
         </button>
     </section>
@@ -275,7 +281,7 @@
                 <h3 class="font-serif text-3xl text-white mb-2">{t.followUs}</h3>
                 <div class="flex flex-row space-x-6">
                     {#each socialMedia as media}
-                        <a href={media.url} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-16 h-16 rounded-full border border-wine-plum-700 bg-wine-plum-800 text-pale-oak-200 hover:bg-pale-oak-200 hover:text-wine-plum-900 hover:border-pale-oak-200 transition-all duration-300 shadow-lg hover:shadow-xl">
+                        <a href={media.url} target="_blank" rel="noopener noreferrer" aria-label={media.label} class="flex items-center justify-center w-16 h-16 rounded-full border border-wine-plum-700 bg-wine-plum-800 text-pale-oak-200 hover:bg-pale-oak-200 hover:text-wine-plum-900 hover:border-pale-oak-200 transition-all duration-300 shadow-lg hover:shadow-xl">
                             <Icon icon={media.icon} width="1.8rem" height="1.8rem" />
                         </a>
                     {/each}
