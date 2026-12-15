@@ -74,6 +74,10 @@
             past: "Vergangen",
             tickets: "Tickets",
             moreDates: "Weitere Termine werden bald bekannt gegeben.",
+            noConcertsTitle: "Aktuell keine öffentlichen Konzerte",
+            noConcertsText: "Sie möchten Amabile Brass für Ihre Veranstaltung, Ihre Konzertreihe oder Ihren Gottesdienst gewinnen? Wir freuen uns auf Ihre Anfrage.",
+            noConcertsButton: "Anfrage senden",
+            enquirySubject: "Konzertanfrage",
             showPast: "Vergangene Konzerte anzeigen",
             hidePast: "Vergangene Konzerte ausblenden",
             showMore: "Mehr anzeigen",
@@ -92,6 +96,10 @@
             past: "Past",
             tickets: "Tickets",
             moreDates: "More dates to be announced soon.",
+            noConcertsTitle: "No public concerts scheduled",
+            noConcertsText: "Would you like to book Amabile Brass for your event, concert series or church service? We look forward to hearing from you.",
+            noConcertsButton: "Send an enquiry",
+            enquirySubject: "Concert enquiry",
             showPast: "Show past concerts",
             hidePast: "Hide past concerts",
             showMore: "Show more",
@@ -195,8 +203,20 @@
             </div>
             {/if}
 
-            <div class="mt-16 text-center reveal flex flex-col items-center">
+            <div class="{futureConcerts.length === 0 ? '' : 'mt-16'} text-center reveal flex flex-col items-center">
+                {#if futureConcerts.length === 0}
+                <!-- No upcoming concerts: invite organisers to get in touch instead of showing an empty calendar -->
+                <div class="w-full mb-12 p-8 md:p-12 bg-white border border-powder-blue-100 rounded-xl flex flex-col items-center">
+                    <Icon icon="mdi:calendar-star" class="text-powder-blue-500 mb-5" width="2.5rem" height="2.5rem" />
+                    <h3 class="font-serif text-2xl md:text-3xl text-carbon-black-900 mb-4 leading-snug">{t.noConcertsTitle}</h3>
+                    <p class="font-sans font-light text-carbon-black-600 text-base md:text-lg leading-relaxed max-w-xl mb-8">{t.noConcertsText}</p>
+                    <a href="mailto:info@amabilebrass.de?subject={encodeURIComponent(t.enquirySubject)}" class="inline-flex items-center gap-2 px-7 py-3 bg-wine-plum-800 text-white hover:bg-wine-plum-700 rounded-full font-sans text-sm font-semibold tracking-wider uppercase transition-colors duration-300 shadow-sm">
+                        <Icon icon="mdi:email-outline" width="1.2rem" height="1.2rem" /> {t.noConcertsButton}
+                    </a>
+                </div>
+                {:else}
                 <p class="font-sans font-light text-carbon-black-500 italic mb-8">{t.moreDates}</p>
+                {/if}
                 {#if pastConcerts.length > 0}
                 <button onclick={() => showPast = !showPast} class="px-6 py-2 border border-carbon-black-200 text-carbon-black-500 hover:text-carbon-black-800 hover:bg-white hover:border-carbon-black-300 rounded-full font-sans text-sm font-medium transition-all duration-300 shadow-sm cursor-pointer">
                     {showPast ? t.hidePast : t.showPast}
