@@ -161,7 +161,7 @@
     </section>
 
     <!-- BIOGRAPHY SECTION -->
-    <section id="biography" class="pt-24 pb-6 md:pt-36 md:pb-20 px-8 md:px-24 bg-pale-oak-50">
+    <section id="biography" class="py-24 md:py-36 px-8 md:px-24 bg-pale-oak-50">
         <div class="max-w-3xl mx-auto flex flex-col items-center text-center">
             <h2 class="font-serif text-4xl md:text-6xl mb-14 text-carbon-black-800 reveal">{t.biographyTitle}</h2>
             <div class="font-sans text-lg md:text-xl font-light leading-relaxed text-carbon-black-700 space-y-8">
