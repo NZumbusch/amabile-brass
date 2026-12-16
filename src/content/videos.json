@@ -1,0 +1,60 @@
+{
+  "videos": [
+    {
+      "youtubeId": "nUNbQcQ8lYE",
+      "featured": true,
+      "title": {
+        "de": "Les Trois Mousquetaires",
+        "en": "Les Trois Mousquetaires"
+      },
+      "composer": "Maxine Aulio",
+      "credit": {
+        "de": "Mit der Bläserphilharmonie Rhein-Main · Congress Park Hanau, 2026",
+        "en": "With the Bläserphilharmonie Rhein-Main · Congress Park Hanau, 2026"
+      },
+      "poster": "/img/pictures/videos/les-trois-mousquetaires.jpg"
+    },
+    {
+      "youtubeId": "CrJagcW42TM",
+      "featured": false,
+      "title": {
+        "de": "O Magnum Mysterium",
+        "en": "O Magnum Mysterium"
+      },
+      "composer": "Morten Lauridsen",
+      "credit": {
+        "de": "Live-Mitschnitt · Evangelische Kirche Waldkirch, 2026",
+        "en": "Live recording · Protestant Church Waldkirch, 2026"
+      },
+      "poster": "/img/pictures/videos/o-magnum-mysterium.jpg"
+    },
+    {
+      "youtubeId": "UIjT4GMaZvg",
+      "featured": false,
+      "title": {
+        "de": "Ouvertüre aus „Figaros Hochzeit“",
+        "en": "Overture from “The Marriage of Figaro”"
+      },
+      "composer": "Wolfgang Amadeus Mozart",
+      "credit": {
+        "de": "Live-Mitschnitt",
+        "en": "Live recording"
+      },
+      "poster": "/img/pictures/videos/figaro.jpg"
+    },
+    {
+      "youtubeId": "YoEWI7BqwXM",
+      "featured": false,
+      "title": {
+        "de": "Trombone Quartet",
+        "en": "Trombone Quartet"
+      },
+      "composer": "Derek Bourgeois",
+      "credit": {
+        "de": "Live-Mitschnitt",
+        "en": "Live recording"
+      },
+      "poster": "/img/pictures/videos/bourgeois.jpg"
+    }
+  ]
+}

@@ -5,6 +5,9 @@
     import concertsData from "./content/concerts.json";
     import biography from "./content/biography.json";
     import site from "./content/site.json";
+    import Videos from "./lib/Videos.svelte";
+    import PrivacySettings from "./lib/PrivacySettings.svelte";
+    import { playVideo, privacyDialog } from "./lib/media.svelte";
 
     const socialMedia = [
         { icon: "fa:youtube", url: "https://www.youtube.com/@AmabileBrass", label: "YouTube" },
@@ -85,7 +88,9 @@
             contactTitle: "Kontakt",
             contactDesc: "Haben Sie Interesse, uns für eine Veranstaltung zu buchen, oder möchten Sie einfach Hallo sagen? Wir würden uns freuen, von Ihnen zu hören!",
             followUs: "Folgen Sie uns",
-            allRights: "Alle Rechte vorbehalten."
+            allRights: "Alle Rechte vorbehalten.",
+            video: "Video",
+            privacySettings: "Datenschutz-Einstellungen"
         },
         en: {
             subtitle: "Brass Quartet",
@@ -107,7 +112,9 @@
             contactTitle: "Get in touch",
             contactDesc: "Interested in booking us for an event, or just want to say hello? We would love to hear from you.",
             followUs: "Follow Us",
-            allRights: "All rights reserved."
+            allRights: "All rights reserved.",
+            video: "Video",
+            privacySettings: "Privacy settings"
         }
     };
 
@@ -164,6 +171,9 @@
             </div>
         </div>
     </section>
+
+    <!-- VIDEO SECTION -->
+    <Videos {lang} />
 
     <!-- CONCERT DATES SECTION -->
     <section id="concerts" class="py-24 md:py-36 px-8 md:px-24 bg-powder-blue-50">
@@ -253,6 +263,11 @@
                                 <Icon icon="mdi:clock-outline" class="mr-2" /> {concert.time}
                             </span>
                         </div>
+                        {#if concert.videoId}
+                        <button onclick={() => playVideo(concert.videoId)} class="ml-4 md:ml-0 md:mt-6 inline-flex items-center gap-1.5 px-5 py-2 border-2 border-wine-plum-800 text-wine-plum-800 hover:bg-wine-plum-800 hover:text-white rounded-full font-sans text-sm font-semibold tracking-wider uppercase transition-colors duration-300 cursor-pointer">
+                            <Icon icon="mdi:play" width="1.1rem" height="1.1rem" /> {t.video}
+                        </button>
+                        {/if}
                     </div>
                 </div>
                 {/each}
@@ -293,5 +308,10 @@
     <!-- FOOTER -->
     <footer class="py-12 bg-carbon-black-950 text-center text-carbon-black-400 font-sans text-sm font-light">
         <p>&copy; {new Date().getFullYear()} Amabile Brass. {t.allRights}</p>
+        <p class="mt-3">
+            <button onclick={() => (privacyDialog.open = true)} class="hover:text-pale-oak-100 underline decoration-dotted underline-offset-4 transition-colors cursor-pointer">{t.privacySettings}</button>
+        </p>
     </footer>
+
+    <PrivacySettings {lang} />
 </main>
