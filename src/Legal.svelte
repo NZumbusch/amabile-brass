@@ -5,7 +5,7 @@
     import legal from "./content/legal.json";
     import privacyTemplate from "./content/datenschutz.html?raw";
 
-    let { page }: { page: "impressum" | "datenschutz" } = $props();
+    let { page }: { page: "impressum" | "datenschutz" | "newsletter" } = $props();
 
     // Datenschutzerklärung (eRecht24, ergänzt um Brevo). Platzhalter kommen aus legal.json.
     const escape = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -41,7 +41,25 @@
 
     <main class="legal flex-1 px-8 md:px-24 py-16 md:py-24">
         <article class="max-w-3xl mx-auto font-sans text-lg font-light leading-relaxed text-carbon-black-700">
-            {#if page === "impressum"}
+            {#if page === "newsletter"}
+                <div class="flex flex-col items-center text-center py-8 md:py-16">
+                    <div class="flex items-center justify-center w-24 h-24 rounded-full bg-powder-blue-100 text-powder-blue-600 mb-8">
+                        <Icon icon="mdi:check-circle-outline" width="3.5rem" height="3.5rem" />
+                    </div>
+                    <h1>Geschafft!</h1>
+                    <p class="text-xl md:text-2xl">Ihre Anmeldung ist bestätigt. Vielen Dank!</p>
+                    <p>
+                        Ab jetzt schicken wir Ihnen unsere Konzerttermine per E-Mail – nur ein paar Mal im Jahr.
+                        Abmelden können Sie sich jederzeit über den Link am Ende jeder Newsletter-E-Mail.
+                    </p>
+                    <p class="text-base text-carbon-black-500 italic">
+                        Done! Your subscription is confirmed. We will send you our concert dates by email.
+                    </p>
+                    <a href="/#concerts" class="cta mt-6 inline-flex items-center gap-3 px-8 py-4 bg-wine-plum-800 hover:bg-wine-plum-700 rounded-full font-sans text-lg font-semibold shadow-md transition-colors">
+                        Zu den Konzertterminen
+                    </a>
+                </div>
+            {:else if page === "impressum"}
                 <h1>Impressum</h1>
 
                 <h2>Angaben gemäß § 5 DDG</h2>
@@ -124,4 +142,5 @@
         overflow-wrap: anywhere;
     }
     .legal :global(a:hover) { color: theme("colors.wine-plum.500"); }
+    .legal :global(a.cta), .legal :global(a.cta:hover) { color: white; text-decoration: none; }
 </style>

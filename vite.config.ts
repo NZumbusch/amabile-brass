@@ -81,6 +81,7 @@ export default defineConfig({
         main: page('./index.html'),
         impressum: page('./impressum/index.html'),
         datenschutz: page('./datenschutz/index.html'),
+        newsletter: page('./newsletter-bestaetigt/index.html'),
       },
     },
   },
