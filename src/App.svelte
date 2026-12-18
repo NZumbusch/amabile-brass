@@ -6,8 +6,10 @@
     import biography from "./content/biography.json";
     import site from "./content/site.json";
     import Videos from "./lib/Videos.svelte";
-    import PrivacySettings from "./lib/PrivacySettings.svelte";
-    import { playVideo, privacyDialog } from "./lib/media.svelte";
+    import Footer from "./lib/Footer.svelte";
+    import Newsletter from "./lib/Newsletter.svelte";
+    import legal from "./content/legal.json";
+    import { playVideo } from "./lib/media.svelte";
 
     const socialMedia = [
         { icon: "fa:youtube", url: "https://www.youtube.com/@AmabileBrass", label: "YouTube" },
@@ -273,6 +275,8 @@
                 {/each}
             </div>
             {/if}
+
+            <Newsletter formUrl={site.newsletterFormUrl} email={legal.email} {lang} />
         </div>
     </section>
 
@@ -306,12 +310,5 @@
     </section>
     
     <!-- FOOTER -->
-    <footer class="py-12 bg-carbon-black-950 text-center text-carbon-black-400 font-sans text-sm font-light">
-        <p>&copy; {new Date().getFullYear()} Amabile Brass. {t.allRights}</p>
-        <p class="mt-3">
-            <button onclick={() => (privacyDialog.open = true)} class="hover:text-pale-oak-100 underline decoration-dotted underline-offset-4 transition-colors cursor-pointer">{t.privacySettings}</button>
-        </p>
-    </footer>
-
-    <PrivacySettings {lang} />
+    <Footer {lang} />
 </main>

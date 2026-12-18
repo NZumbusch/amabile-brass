@@ -1,0 +1,5 @@
+node_modules
+dist
+# Wird beim Build automatisch erzeugt (scripts/fetch-videos.mjs)
+src/generated
+public/generated

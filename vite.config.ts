@@ -2,6 +2,9 @@ import { defineConfig, type Plugin } from 'vite'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import { enhancedImages } from '@sveltejs/enhanced-img';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+const page = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
 const SITE_URL = 'https://amabilebrass.de';
 
@@ -71,5 +74,15 @@ function structuredData(): Plugin {
 export default defineConfig({
   plugins: [svelte(), enhancedImages(), structuredData()],
   server: { host: true },
-  base: process.env.BASE
+  base: process.env.BASE,
+  build: {
+    rollupOptions: {
+      input: {
+        main: page('./index.html'),
+        impressum: page('./impressum/index.html'),
+        datenschutz: page('./datenschutz/index.html'),
+        newsletter: page('./newsletter-bestaetigt/index.html'),
+      },
+    },
+  },
 })

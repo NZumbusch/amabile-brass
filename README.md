@@ -20,10 +20,14 @@ npm run dev
 
 ## Managing Content
 
-All text and concert listings are managed directly inside `src/App.svelte`.
+Content lives in `src/content/*.json` and can be edited in [Pages CMS](https://pagescms.org) (config: `.pages.yml`).
 
-- **Concerts:** Update the `upcomingConcerts` array at the top of the `<script>` block. Add a valid URL string to `ticketUrl` if tickets are available online, or set it to an empty string (`""`) if there is no ticket link.
-- **Text & Localization:** Main site copy is stored in the `translations` object inside `src/App.svelte`. Modify the corresponding `de` and `en` properties to update German or English text.
+- **Concerts** (`concerts.json`), **biography** (`biography.json`), **cover image** (`site.json`).
+- **Impressum & Datenschutz** (`legal.json`): name and address of the responsible person. The pages are `impressum/` and `datenschutz/` (component: `src/Legal.svelte`). The privacy policy text (eRecht24, plus Brevo) is in `src/content/datenschutz.html`; `{{NAME}}` etc. are filled from `legal.json`.
+- **Newsletter** (`site.json` → `newsletterFormUrl`): the `action` URL of a Brevo embedded form (`https://….sibforms.com/serve/…`). If empty, visitors are asked to subscribe by email instead.
+- **Videos** (`videos.json`): YouTube ID, title, composer and a self-hosted poster image per video. Videos only load from YouTube after the visitor agrees (once, or "always" via the privacy settings, stored in localStorage).
+
+Fonts and icons are bundled with the site (no Google Fonts / Iconify API requests). To add an icon, add its data to `src/lib/icons.ts`.
 
 ## Deployment
 
