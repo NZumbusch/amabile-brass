@@ -125,4 +125,3 @@ content:
       - { name: city, label: PLZ und Ort, type: string, required: true }
       - { name: email, label: E-Mail, type: string, required: true }
       - { name: phone, label: Telefon (optional), type: string }
-      - { name: privacyUpdated, label: Datenschutzerklärung Stand, type: string, description: 'z.B. "Dezember 2026"' }
