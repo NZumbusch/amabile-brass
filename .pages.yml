@@ -68,6 +68,53 @@ content:
             label: Google-Maps-Link
             type: string
             description: Leer lassen, wenn kein Link angezeigt werden soll.
+          - name: videoId
+            label: Video (YouTube-ID)
+            type: string
+            description: 'Optional, für vergangene Konzerte. Die ID aus dem YouTube-Link, z.B. "nUNbQcQ8lYE" aus youtube.com/watch?v=nUNbQcQ8lYE. Das Video muss auch unter "Videos" eingetragen sein.'
+
+  - name: videos
+    label: Videos
+    type: file
+    path: src/content/videos.json
+    format: json
+    fields:
+      - name: videos
+        label: Videos
+        type: object
+        list: true
+        description: Das Video mit "Highlight" wird groß angezeigt, die anderen darunter in dieser Reihenfolge.
+        fields:
+          - name: youtubeId
+            label: YouTube-ID
+            type: string
+            required: true
+            description: 'Die ID aus dem YouTube-Link, z.B. "nUNbQcQ8lYE" aus youtube.com/watch?v=nUNbQcQ8lYE'
+          - name: featured
+            label: Highlight
+            type: boolean
+            description: Nur bei einem Video anhaken.
+          - name: title
+            label: Titel / Title
+            type: object
+            fields:
+              - { name: de, label: Deutsch, type: string, required: true }
+              - { name: en, label: English, type: string, required: true }
+          - name: composer
+            label: Komponist*in / Composer
+            type: string
+          - name: credit
+            label: Zusatzinfo / Credit
+            type: object
+            description: 'z.B. "Live-Mitschnitt" oder Orchester, Ort und Jahr'
+            fields:
+              - { name: de, label: Deutsch, type: string }
+              - { name: en, label: English, type: string }
+          - name: poster
+            label: Vorschaubild / Thumbnail
+            type: image
+            required: true
+            description: Wird vor dem Abspielen angezeigt (kommt von dieser Website, nicht von YouTube). Querformat 16:9.
 
   - name: biography
     label: Biografie / Biography
@@ -83,36 +130,6 @@ content:
         label: English (one paragraph per entry)
         type: text
         list: true
-
-  - name: videos
-    label: Videos
-    type: file
-    path: src/content/videos.json
-    format: json
-    fields:
-      - name: channelHandle
-        label: YouTube-Kanal (Handle ohne @)
-        type: string
-        description: Die neuesten Videos dieses Kanals werden automatisch angezeigt (täglich aktualisiert).
-      - name: channelId
-        label: YouTube-Kanal-ID (optional)
-        type: string
-        description: 'Beginnt mit "UC…". Nur nötig, falls die automatische Erkennung über das Handle nicht klappt.'
-      - name: count
-        label: Anzahl Videos
-        type: number
-        description: Wie viele der neuesten Videos angezeigt werden.
-      - name: includeShorts
-        label: Shorts anzeigen
-        type: boolean
-      - name: manual
-        label: Feste Videos (werden zuerst angezeigt)
-        type: object
-        list: true
-        description: Optional. Werden vor den neuesten Videos angezeigt und dienen als Ersatz, falls YouTube beim Aktualisieren nicht erreichbar ist.
-        fields:
-          - { name: id, label: YouTube-Link oder Video-ID, type: string, required: true }
-          - { name: title, label: Titel, type: string }
 
   - name: legal
     label: Impressum & Datenschutz

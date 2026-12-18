@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Icon from "@iconify/svelte";
+    import Icon from "@iconify/svelte/dist/OfflineIcon.svelte";
     import "./lib/icons";
     import Footer from "./lib/Footer.svelte";
     import legal from "./content/legal.json";

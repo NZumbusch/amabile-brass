@@ -1,5 +1,5 @@
 <script lang="ts">
-    import Icon from "@iconify/svelte";
+    import Icon from "@iconify/svelte/dist/OfflineIcon.svelte";
 
     let { formUrl, email: contactEmail, lang }: { formUrl: string; email: string; lang: "de" | "en" } = $props();
 

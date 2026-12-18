@@ -1,22 +1,22 @@
 <script lang="ts">
-    import Icon from "@iconify/svelte";
+    import { onMount } from "svelte";
+    import Icon from "@iconify/svelte/dist/OfflineIcon.svelte";
     import "./lib/icons";
-    import Newsletter from "./lib/Newsletter.svelte";
-    import YouTubeVideo from "./lib/YouTubeVideo.svelte";
-    import Footer from "./lib/Footer.svelte";
-    import videosData from "./generated/videos.json";
-    import legal from "./content/legal.json";
     import concertsData from "./content/concerts.json";
     import biography from "./content/biography.json";
     import site from "./content/site.json";
+    import Videos from "./lib/Videos.svelte";
+    import Footer from "./lib/Footer.svelte";
+    import Newsletter from "./lib/Newsletter.svelte";
+    import legal from "./content/legal.json";
+    import { playVideo } from "./lib/media.svelte";
 
     const socialMedia = [
-        { icon: "fa:youtube", url: "https://www.youtube.com/@AmabileBrass" },
-        { icon: "fa:instagram", url: "https://www.instagram.com/amabile.brass" }
+        { icon: "fa:youtube", url: "https://www.youtube.com/@AmabileBrass", label: "YouTube" },
+        { icon: "fa:instagram", url: "https://www.instagram.com/amabile.brass", label: "Instagram" }
     ];
 
     const allConcerts = concertsData.concerts;
-    const videos = videosData.videos as { id: string; title: string; thumb: string }[];
 
     type Language = 'de' | 'en';
     let lang = $state<Language>(typeof navigator !== 'undefined' && navigator.language.startsWith('en') ? 'en' : 'de');
@@ -80,14 +80,19 @@
             past: "Vergangen",
             tickets: "Tickets",
             moreDates: "Weitere Termine werden bald bekannt gegeben.",
+            noConcertsTitle: "Aktuell keine öffentlichen Konzerte",
+            noConcertsText: "Sie möchten Amabile Brass für Ihre Veranstaltung, Ihre Konzertreihe oder Ihren Gottesdienst gewinnen? Wir freuen uns auf Ihre Anfrage.",
+            noConcertsButton: "Anfrage senden",
+            enquirySubject: "Konzertanfrage",
             showPast: "Vergangene Konzerte anzeigen",
             hidePast: "Vergangene Konzerte ausblenden",
             showMore: "Mehr anzeigen",
             contactTitle: "Kontakt",
             contactDesc: "Haben Sie Interesse, uns für eine Veranstaltung zu buchen, oder möchten Sie einfach Hallo sagen? Wir würden uns freuen, von Ihnen zu hören!",
             followUs: "Folgen Sie uns",
-            videosTitle: "Videos",
-            moreVideos: "Mehr auf unserem YouTube-Kanal"
+            allRights: "Alle Rechte vorbehalten.",
+            video: "Video",
+            privacySettings: "Datenschutz-Einstellungen"
         },
         en: {
             subtitle: "Brass Quartet",
@@ -99,18 +104,28 @@
             past: "Past",
             tickets: "Tickets",
             moreDates: "More dates to be announced soon.",
+            noConcertsTitle: "No public concerts scheduled",
+            noConcertsText: "Would you like to book Amabile Brass for your event, concert series or church service? We look forward to hearing from you.",
+            noConcertsButton: "Send an enquiry",
+            enquirySubject: "Concert enquiry",
             showPast: "Show past concerts",
             hidePast: "Hide past concerts",
             showMore: "Show more",
             contactTitle: "Get in touch",
             contactDesc: "Interested in booking us for an event, or just want to say hello? We would love to hear from you.",
             followUs: "Follow Us",
-            videosTitle: "Videos",
-            moreVideos: "More on our YouTube channel"
+            allRights: "All rights reserved.",
+            video: "Video",
+            privacySettings: "Privacy settings"
         }
     };
 
     let t = $derived(translations[lang]);
+
+    // Keep the page language in sync with the toggle (screen readers, translation tools).
+    $effect(() => {
+        document.documentElement.lang = lang;
+    });
 </script>
 
 <main class="w-full min-h-screen text-carbon-black-900 selection:bg-powder-blue-200 selection:text-carbon-black-900 relative">
@@ -126,7 +141,7 @@
     <section id="hero" class="relative w-full h-[65svh] md:h-[100svh] flex flex-col justify-center items-center overflow-hidden bg-carbon-black-950">
         <!-- Background Image -->
         <div class="absolute inset-0 z-0">
-            <img src={site.coverImage} alt="Amabile Brass" class="w-full h-full object-cover object-[50%_25%] opacity-100" />
+            <img src={site.coverImage} alt="Amabile Brass" fetchpriority="high" class="w-full h-full object-cover object-[50%_25%] opacity-100" />
             <!-- Radial gradient only behind the text so the edges remain untouched -->
             <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.6)_0%,transparent_70%)]"></div>
         </div>
@@ -142,13 +157,13 @@
         </div>
 
         <!-- Scroll Down Icon -->
-        <button onclick={scrollDown} class="absolute bottom-12 z-20 text-white hover:scale-110 animate-bounce cursor-pointer p-4 focus:outline-none reveal reveal-delay-1 [filter:_drop-shadow(0_4px_10px_rgba(0,0,0,0.5))]">
+        <button onclick={scrollDown} aria-label={lang === 'de' ? 'Nach unten scrollen' : 'Scroll down'} class="absolute bottom-12 z-20 text-white hover:scale-110 animate-bounce cursor-pointer p-4 focus:outline-none reveal reveal-delay-1 [filter:_drop-shadow(0_4px_10px_rgba(0,0,0,0.5))]">
             <Icon icon="mdi:chevron-down" width="3.5rem" height="3.5rem" />
         </button>
     </section>
 
     <!-- BIOGRAPHY SECTION -->
-    <section id="biography" class="pt-24 pb-6 md:pt-36 md:pb-20 px-8 md:px-24 bg-pale-oak-50">
+    <section id="biography" class="py-24 md:py-36 px-8 md:px-24 bg-pale-oak-50">
         <div class="max-w-3xl mx-auto flex flex-col items-center text-center">
             <h2 class="font-serif text-4xl md:text-6xl mb-14 text-carbon-black-800 reveal">{t.biographyTitle}</h2>
             <div class="font-sans text-lg md:text-xl font-light leading-relaxed text-carbon-black-700 space-y-8">
@@ -158,6 +173,9 @@
             </div>
         </div>
     </section>
+
+    <!-- VIDEO SECTION -->
+    <Videos {lang} />
 
     <!-- CONCERT DATES SECTION -->
     <section id="concerts" class="py-24 md:py-36 px-8 md:px-24 bg-powder-blue-50">
@@ -203,8 +221,20 @@
             </div>
             {/if}
 
-            <div class="mt-16 text-center reveal flex flex-col items-center">
+            <div class="{futureConcerts.length === 0 ? '' : 'mt-16'} text-center reveal flex flex-col items-center">
+                {#if futureConcerts.length === 0}
+                <!-- No upcoming concerts: invite organisers to get in touch instead of showing an empty calendar -->
+                <div class="w-full mb-12 p-8 md:p-12 bg-white border border-powder-blue-100 rounded-xl flex flex-col items-center">
+                    <Icon icon="mdi:calendar-star" class="text-powder-blue-500 mb-5" width="2.5rem" height="2.5rem" />
+                    <h3 class="font-serif text-2xl md:text-3xl text-carbon-black-900 mb-4 leading-snug">{t.noConcertsTitle}</h3>
+                    <p class="font-sans font-light text-carbon-black-600 text-base md:text-lg leading-relaxed max-w-xl mb-8">{t.noConcertsText}</p>
+                    <a href="mailto:info@amabilebrass.de?subject={encodeURIComponent(t.enquirySubject)}" class="inline-flex items-center gap-2 px-7 py-3 bg-wine-plum-800 text-white hover:bg-wine-plum-700 rounded-full font-sans text-sm font-semibold tracking-wider uppercase transition-colors duration-300 shadow-sm">
+                        <Icon icon="mdi:email-outline" width="1.2rem" height="1.2rem" /> {t.noConcertsButton}
+                    </a>
+                </div>
+                {:else}
                 <p class="font-sans font-light text-carbon-black-500 italic mb-8">{t.moreDates}</p>
+                {/if}
                 {#if pastConcerts.length > 0}
                 <button onclick={() => showPast = !showPast} class="px-6 py-2 border border-carbon-black-200 text-carbon-black-500 hover:text-carbon-black-800 hover:bg-white hover:border-carbon-black-300 rounded-full font-sans text-sm font-medium transition-all duration-300 shadow-sm cursor-pointer">
                     {showPast ? t.hidePast : t.showPast}
@@ -235,6 +265,11 @@
                                 <Icon icon="mdi:clock-outline" class="mr-2" /> {concert.time}
                             </span>
                         </div>
+                        {#if concert.videoId}
+                        <button onclick={() => playVideo(concert.videoId)} class="ml-4 md:ml-0 md:mt-6 inline-flex items-center gap-1.5 px-5 py-2 border-2 border-wine-plum-800 text-wine-plum-800 hover:bg-wine-plum-800 hover:text-white rounded-full font-sans text-sm font-semibold tracking-wider uppercase transition-colors duration-300 cursor-pointer">
+                            <Icon icon="mdi:play" width="1.1rem" height="1.1rem" /> {t.video}
+                        </button>
+                        {/if}
                     </div>
                 </div>
                 {/each}
@@ -245,28 +280,6 @@
         </div>
     </section>
 
-    {#if videos.length > 0}
-    <!-- VIDEOS SECTION -->
-    <section id="videos" class="py-24 md:py-36 px-8 md:px-24 bg-pale-oak-50">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="font-serif text-4xl md:text-6xl mb-16 text-center text-carbon-black-800 reveal">{t.videosTitle}</h2>
-            <div class="grid grid-cols-1 {videos.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl mx-auto'} gap-x-10 gap-y-14">
-                {#each videos as video (video.id)}
-                    <div class="reveal">
-                        <YouTubeVideo id={video.id} title={video.title} thumb={video.thumb} {lang} />
-                    </div>
-                {/each}
-            </div>
-            <div class="mt-16 text-center reveal">
-                <a href={socialMedia[0].url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-8 py-3 border-2 border-wine-plum-800 text-wine-plum-800 hover:bg-wine-plum-800 hover:text-white rounded-full font-sans text-base font-semibold transition-colors duration-300">
-                    <Icon icon="fa:youtube" width="1.3rem" height="1.3rem" />
-                    {t.moreVideos}
-                </a>
-            </div>
-        </div>
-    </section>
-    {/if}
-
     <!-- CONTACT SECTION -->
     <section id="contact" class="py-24 md:py-36 px-8 md:px-24 bg-wine-plum-900 text-pale-oak-50">
         <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-16">
@@ -275,11 +288,11 @@
                 <p class="font-sans font-light text-lg md:text-xl text-pale-oak-100 leading-relaxed mb-10 opacity-90">
                     {t.contactDesc}
                 </p>
-                <a href="mailto:{legal.email}" class="group inline-flex items-center space-x-4 font-sans text-xl md:text-2xl font-light hover:text-pale-oak-300 transition-colors">
+                <a href="mailto:info@amabilebrass.de" class="group inline-flex items-center space-x-4 font-sans text-xl md:text-2xl font-light hover:text-pale-oak-300 transition-colors">
                     <div class="p-4 bg-wine-plum-800 rounded-full group-hover:bg-wine-plum-700 transition-colors shadow-lg">
                         <Icon icon="mdi:email-outline" width="2rem" height="2rem" />
                     </div>
-                    <span>{legal.email}</span>
+                    <span>info@amabilebrass.de</span>
                 </a>
             </div>
             
@@ -287,7 +300,7 @@
                 <h3 class="font-serif text-3xl text-white mb-2">{t.followUs}</h3>
                 <div class="flex flex-row space-x-6">
                     {#each socialMedia as media}
-                        <a href={media.url} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-16 h-16 rounded-full border border-wine-plum-700 bg-wine-plum-800 text-pale-oak-200 hover:bg-pale-oak-200 hover:text-wine-plum-900 hover:border-pale-oak-200 transition-all duration-300 shadow-lg hover:shadow-xl">
+                        <a href={media.url} target="_blank" rel="noopener noreferrer" aria-label={media.label} class="flex items-center justify-center w-16 h-16 rounded-full border border-wine-plum-700 bg-wine-plum-800 text-pale-oak-200 hover:bg-pale-oak-200 hover:text-wine-plum-900 hover:border-pale-oak-200 transition-all duration-300 shadow-lg hover:shadow-xl">
                             <Icon icon={media.icon} width="1.8rem" height="1.8rem" />
                         </a>
                     {/each}
