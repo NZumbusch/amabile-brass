@@ -68,6 +68,23 @@ content:
             label: Google-Maps-Link
             type: string
             description: Leer lassen, wenn kein Link angezeigt werden soll.
+          - name: price
+            label: Eintritt (optional)
+            type: string
+            description: 'z.B. "frei", "Spende", "15" oder "12,50". Wird beim Konzert angezeigt und an Google gemeldet. Leer lassen, wenn unbekannt.'
+          - name: ticketsFrom
+            label: Vorverkauf ab (optional)
+            type: date
+            options:
+              format: yyyy-MM-dd
+            description: Ab wann es Tickets gibt. Nur für Google, wird nicht angezeigt.
+          - name: description
+            label: Beschreibung (optional)
+            type: object
+            description: Kurzer Text zum Konzert, z.B. Programm oder Mitwirkende. Wird unter dem Titel angezeigt. Leer lassen = Google bekommt automatisch eine Beschreibung aus Titel und Ort.
+            fields:
+              - { name: de, label: Deutsch, type: text }
+              - { name: en, label: English, type: text }
           - name: videoId
             label: Video (YouTube-ID)
             type: string
