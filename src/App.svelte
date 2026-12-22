@@ -10,13 +10,14 @@
     import Newsletter from "./lib/Newsletter.svelte";
     import legal from "./content/legal.json";
     import { playVideo } from "./lib/media.svelte";
+    import { parseAdmission, admissionLabel, type Concert } from "./lib/concert";
 
     const socialMedia = [
         { icon: "fa:youtube", url: "https://www.youtube.com/@AmabileBrass", label: "YouTube" },
         { icon: "fa:instagram", url: "https://www.instagram.com/amabile.brass", label: "Instagram" }
     ];
 
-    const allConcerts = concertsData.concerts;
+    const allConcerts = concertsData.concerts as Concert[];
 
     type Language = 'de' | 'en';
     let lang = $state<Language>(typeof navigator !== 'undefined' && navigator.language.startsWith('en') ? 'en' : 'de');
@@ -30,7 +31,8 @@
     const mappedConcerts = allConcerts.map(c => ({
         ...c,
         parsedDate: new Date(c.date),
-        displayDate: c.date.split("-").reverse().map(Number).join(".")
+        displayDate: c.date.split("-").reverse().map(Number).join("."),
+        admission: parseAdmission(c.price)
     }));
 
     const futureConcerts = mappedConcerts
@@ -187,6 +189,9 @@
                     <div class="flex flex-col flex-1 w-full md:pr-8">
                         <span class="font-sans font-semibold text-powder-blue-600 text-xs tracking-[0.2em] uppercase mb-3 block">{t.upcoming}</span>
                         <h3 class="font-serif text-2xl md:text-3xl text-carbon-black-900 mb-3 group-hover:text-wine-plum-600 transition-colors leading-snug">{concert.title[lang]}</h3>
+                        {#if concert.description?.[lang] || concert.description?.de}
+                        <p class="font-sans font-light text-carbon-black-600 text-sm md:text-base leading-relaxed mb-4">{concert.description?.[lang] || concert.description?.de}</p>
+                        {/if}
                         <p class="font-sans font-light text-carbon-black-500 flex items-start sm:items-center mt-auto text-sm md:text-base">
                             <Icon icon="mdi:map-marker-outline" class="mr-2 mt-0.5 sm:mt-0 shrink-0" width="1.2rem" height="1.2rem" /> 
                             {#if concert.mapUrl}
@@ -195,6 +200,12 @@
                             <span>{concert.location[lang]}</span>
                             {/if}
                         </p>
+                        {#if concert.admission}
+                        <p class="font-sans font-light text-carbon-black-500 flex items-start sm:items-center mt-2 text-sm md:text-base">
+                            <Icon icon="mdi:ticket-outline" class="mr-2 mt-0.5 sm:mt-0 shrink-0" width="1.2rem" height="1.2rem" />
+                            <span>{admissionLabel(concert.admission, lang)}</span>
+                        </p>
+                        {/if}
                     </div>
                     <div class="flex flex-row md:flex-col justify-between md:justify-center items-center md:items-end w-full md:w-auto shrink-0 md:pl-10 md:border-l border-t md:border-t-0 border-powder-blue-100 pt-6 md:pt-0">
                         <div class="flex flex-col md:items-end">
@@ -266,7 +277,7 @@
                             </span>
                         </div>
                         {#if concert.videoId}
-                        <button onclick={() => playVideo(concert.videoId)} class="ml-4 md:ml-0 md:mt-6 inline-flex items-center gap-1.5 px-5 py-2 border-2 border-wine-plum-800 text-wine-plum-800 hover:bg-wine-plum-800 hover:text-white rounded-full font-sans text-sm font-semibold tracking-wider uppercase transition-colors duration-300 cursor-pointer">
+                        <button onclick={() => playVideo(concert.videoId!)} class="ml-4 md:ml-0 md:mt-6 inline-flex items-center gap-1.5 px-5 py-2 border-2 border-wine-plum-800 text-wine-plum-800 hover:bg-wine-plum-800 hover:text-white rounded-full font-sans text-sm font-semibold tracking-wider uppercase transition-colors duration-300 cursor-pointer">
                             <Icon icon="mdi:play" width="1.1rem" height="1.1rem" /> {t.video}
                         </button>
                         {/if}
